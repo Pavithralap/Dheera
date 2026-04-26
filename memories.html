@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our Memories 🩶</title>
+
+<style>
+body {
+  margin:0;
+  font-family:Segoe UI;
+  background:linear-gradient(135deg,#ffffff,#dcdcdc);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+h1 { margin-top:30px; }
+
+.typing {
+  width:0;
+  margin:20px auto;
+  font-size:1.2em;
+  white-space:nowrap;
+  overflow:hidden;
+  border-right:2px solid #333;
+  animation:typing 6s steps(60,end) forwards;
+}
+
+@keyframes typing {
+  from {width:0}
+  to {width:80%}
+}
+
+.button-section { margin-top:20px; }
+
+.btn {
+  padding:10px 25px;
+  background:#666;
+  color:white;
+  border:none;
+  border-radius:20px;
+  margin:10px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.gallery {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:70px 20px;
+  flex-wrap:wrap;
+}
+
+.card {
+  width:200px;
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  transition:0.3s;
+}
+.card:hover { transform:scale(1.05); }
+
+.card img {
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.card p { padding:10px; }
+
+.cake {
+  font-size:70px;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+.cut {
+  animation:cutCake 0.8s forwards;
+}
+
+@keyframes cutCake {
+  50% { transform:scale(0.8) rotate(-10deg); }
+  100% { transform:scale(0); }
+}
+
+.cake-piece {
+  position:fixed;
+  left:50%;
+  top:65%;
+  transform:translate(-50%,-50%) scale(0);
+  font-size:40px;
+}
+
+.feed-animate {
+  animation:feedMove 1.2s forwards;
+}
+
+@keyframes feedMove {
+  0% { transform:translate(-50%,-50%) scale(0); opacity:1; }
+  50% { transform:translate(-50%,-150%) scale(2); }
+  100% { transform:translate(-50%,-300%) scale(5); opacity:0; }
+}
+
+.reaction {
+  position:fixed;
+  top:35%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:28px;
+  opacity:0;
+}
+
+.show-reaction {
+  animation:react 2s forwards;
+}
+
+@keyframes react {
+  0% { opacity:0; transform:translate(-50%,-50%) scale(0.5); }
+  50% { opacity:1; transform:translate(-50%,-50%) scale(1.2); }
+  100% { opacity:0; }
+}
+
+.kiss {
+  position:fixed;
+  top:45%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:30px;
+  opacity:0;
+}
+
+.show-kiss {
+  animation:kissAnim 2s forwards;
+}
+
+@keyframes kissAnim {
+  0% { opacity:0; transform:translate(-50%,-50%) scale(0.5); }
+  50% { opacity:1; transform:translate(-50%,-50%) scale(1.5); }
+  100% { opacity:0; }
+}
+
+.heart {
+  position:fixed;
+  bottom:-20px;
+  color:#aaa;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  100% { transform:translateY(-800px); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔊 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Our Memories!</h1>
+
+<div class="typing">
+  Idhey madhri Namma life fullah memories create pannitey irupom 🩶
+</div>
+
+<div class="button-section">
+  <a href="secret.html" class="btn">Secret Message 🔐</a>
+  <a href="game.html" class="btn">Play a Game 🎮</a>
+</div>
+
+<div class="gallery">
+  <div class="card"><img src="img4.jpeg"><p>Our first memory , nallah veyil la poitu tan aaitu😂</p></div>
+  <div class="card"><img src="img5.jpeg"><p>starting time la namma veliya pora apo eppdi irukom parunga🤭</p></div>
+  <div class="card"><img src="img6.jpeg"><p>indha juice shop ku namma pona apo climate um nallah irunchu nan rommbave comfortabe ah feel panna😚</p></div>
+  <div class="card"><img src="img7.jpeg"><p>Enaku apo IV ponum nu kooda thonala ga nenga alutha apo yepome vitu pomata ineme🫂</p></div>
+  <div class="card"><img src="img8.jpeg"><p>Rommbave enjoy pannom kovil la full of fun and laughter💕</p></div>
+  <div class="card"><img src="img9.jpeg"><p>Idhu rainy days la🌧️ nenga front la full ah nelanjitinga😂</p></div>
+  <div class="card"><img src="img10.jpeg"><p>Beautiful moment ga💫,sapdra apo fun panni sirichitu irukrathu 😂</p></div>
+  <div class="card"><img src="img11.jpeg"><p>Idhellam miss pannra ga andha side poitu lorry munnadi pic edukrathu lam☹️, but good memories💫</p></div>
+  <div class="card"><img src="img12.jpeg"><p>Rommbave Azlagana sunset ga💫,yenna namma onna sendhu pathom so🙂‍↕️ </p></div>
+  <div class="card"><img src="img13.jpeg"><p>En thala kalanjitu iruku🤭,Aniku konjam veyil than💕</p></div>
+  <div class="card"><img src="img14.jpeg"><p>Idhu Birthday ku veliya pona apo edhuthathu juice shop la 😚</p></div>
+</div>
+<div id="cake" class="cake" onclick="cutCake()">🎂</div>
+<p>Click the cake 🎂</p>
+
+<div id="cakePiece" class="cake-piece">🍰</div>
+<div id="reaction" class="reaction">😋 Mmm!</div>
+<div id="kiss" class="kiss">💋 Happiest Birthday Mama 🫂</div>
+
+<audio id="eatSound">
+  <source src="eat.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* 🔊 CONTINUOUS MUSIC */
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.4;
+
+let savedTime = localStorage.getItem("musicTime");
+
+bgMusic.play().then(() => {
+  if(savedTime){
+    bgMusic.currentTime = parseFloat(savedTime);
+  }
+}).catch(() => {
+  document.addEventListener("click", () => {
+    bgMusic.play();
+    if(savedTime){
+      bgMusic.currentTime = parseFloat(savedTime);
+    }
+  }, { once:true });
+});
+
+/* save time */
+setInterval(() => {
+  localStorage.setItem("musicTime", bgMusic.currentTime);
+}, 1000);
+
+/* cake logic */
+function cutCake(){
+  const cake = document.getElementById("cake");
+  const piece = document.getElementById("cakePiece");
+  const react = document.getElementById("reaction");
+  const kiss = document.getElementById("kiss");
+  const sound = document.getElementById("eatSound");
+
+  cake.classList.add("cut");
+
+  if(navigator.vibrate){
+    navigator.vibrate(100);
+  }
+
+  setTimeout(()=>{
+    cake.style.display="none";
+    piece.classList.add("feed-animate");
+
+    sound.play().catch(()=>{});
+
+    setTimeout(()=> react.classList.add("show-reaction"),500);
+    setTimeout(()=> kiss.classList.add("show-kiss"),900);
+
+  },800);
+}
+
+/* hearts */
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*window.innerWidth+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
+

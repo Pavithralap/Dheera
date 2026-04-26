@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Catch My Love Mama</title>
+
+<style>
+body {
+  margin:0;
+  font-family:Segoe UI;
+  background: linear-gradient(135deg,#ffffff,#dcdcdc);
+  text-align:center;
+  overflow:hidden;
+  transition:0.5s;
+}
+
+/* 🌗 DARK MODE */
+body.dark {
+  background: linear-gradient(135deg,#1a1a1a,#2b2b2b);
+  color:white;
+}
+
+/* 🔳 BIG GRID BACKGROUND */
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(#bbb 2px, transparent 2px),
+    linear-gradient(90deg, #bbb 2px, transparent 2px);
+  background-size:160px 160px; /* 🔥 BIG squares */
+  opacity:0.2;
+  z-index:0;
+}
+
+/* ✨ glow */
+body::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.3), transparent 60%);
+  animation: pulse 6s infinite alternate;
+  z-index:0;
+}
+
+@keyframes pulse {
+  from { transform:scale(1); opacity:0.2; }
+  to { transform:scale(1.2); opacity:0.4; }
+}
+
+h1,p,#score,#lives {
+  position:relative;
+  z-index:1;
+}
+
+/* 🌗 toggle */
+#modeBtn {
+  position:fixed;
+  top:15px;
+  right:15px;
+  padding:8px 15px;
+  border:none;
+  border-radius:20px;
+  background:#555;
+  color:white;
+  cursor:pointer;
+  z-index:9999;
+}
+
+.item {
+  position:absolute;
+  font-size:30px;
+  top:-40px;
+  z-index:1;
+}
+
+#basket {
+  position:fixed;
+  bottom:100px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:70px;
+  pointer-events:none;
+  z-index:1;
+}
+
+#backBtn {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:10px 25px;
+  background:#555;
+  color:white;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  z-index:9999;
+}
+
+#overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  display:none;
+  pointer-events:none;
+  z-index:500;
+}
+
+/* 🧊 GLASS GAME OVER */
+#gameOverBox {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:80%;
+  max-width:320px;
+  padding:25px;
+  border-radius:20px;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.2);
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  z-index:1000;
+}
+
+body.dark #gameOverBox {
+  background: rgba(0,0,0,0.4);
+}
+
+#finalScore {
+  font-size:22px;
+  margin-top:10px;
+  font-weight:bold;
+}
+
+.btn {
+  margin-top:15px;
+  padding:10px 25px;
+  background:#555;
+  color:white;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+  <!-- 🔊 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* 🔊 CONTINUOUS MUSIC LOGIC */
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.4;
+
+let savedTime = localStorage.getItem("musicTime");
+
+bgMusic.play().then(() => {
+  if(savedTime){
+    bgMusic.currentTime = parseFloat(savedTime);
+  }
+}).catch(() => {
+  document.addEventListener("click", () => {
+    bgMusic.play();
+    if(savedTime){
+      bgMusic.currentTime = parseFloat(savedTime);
+    }
+  }, { once:true });
+});
+
+/* save time continuously */
+setInterval(() => {
+  localStorage.setItem("musicTime", bgMusic.currentTime);
+}, 1000);
+
+</script>
+
+<button id="modeBtn" onclick="toggleMode()">🌙</button>
+
+<h1>Catch My Love 😘</h1>
+<p> rommbalam ella oru 23 or 27 score edunga podhum 🩶</p>
+
+<div id="score">Score: 0</div>
+<div id="lives">Lives: ❤️❤️❤️</div>
+
+<div id="basket">🧺</div>
+
+<div id="overlay"></div>
+
+<div id="gameOverBox">
+  <h2>Game Over ga!!</h2>
+  <div id="finalScore"></div>
+  <div>Love You So Much Mama 😚</div>
+  <button class="btn" onclick="restart()">Play Again 🔁</button>
+</div>
+
+<button id="backBtn" onclick="goBack()">⬅ Back</button>
+
+<script>
+
+/* 🌗 MODE */
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+
+/* GAME */
+let score = 0;
+let lives = 3;
+let running = true;
+
+const basket = document.getElementById("basket");
+
+document.addEventListener("mousemove",(e)=>{
+  basket.style.left = e.clientX+"px";
+});
+
+document.addEventListener("touchmove",(e)=>{
+  basket.style.left = e.touches[0].clientX+"px";
+});
+
+const items = ["🩶","🤍","💋","😚","🫂"];
+
+function createItem(){
+  if(!running) return;
+
+  const item = document.createElement("div");
+  item.className="item";
+  item.innerHTML=items[Math.floor(Math.random()*items.length)];
+  item.style.left=Math.random()*window.innerWidth+"px";
+
+  document.body.appendChild(item);
+
+  let top=0;
+
+  let fall=setInterval(()=>{
+    if(!running){
+      clearInterval(fall);
+      item.remove();
+      return;
+    }
+
+    top+=5;
+    item.style.top=top+"px";
+
+    let b=basket.getBoundingClientRect();
+    let i=item.getBoundingClientRect();
+
+    if(i.bottom>=b.top && i.left<b.right && i.right>b.left){
+      score++;
+      document.getElementById("score").innerText="Score: "+score;
+      item.remove();
+      clearInterval(fall);
+    }
+
+    if(top>window.innerHeight){
+      item.remove();
+      clearInterval(fall);
+
+      lives--;
+      updateLives();
+
+      if(lives<=0) gameOver();
+    }
+
+  },40);
+}
+
+setInterval(createItem,800);
+
+function updateLives(){
+  document.getElementById("lives").innerText =
+    "Lives: " + "❤️".repeat(lives);
+}
+
+function gameOver(){
+  running=false;
+
+  document.getElementById("finalScore").innerText =
+    "Your Score: " + score;
+
+  document.getElementById("gameOverBox").style.display="flex";
+  document.getElementById("overlay").style.display="block";
+}
+
+function restart(){
+  location.reload();
+}
+
+function goBack(){
+  window.location.href="memories.html";
+}
+
+</script>
+
+</body>
+</html>
+
